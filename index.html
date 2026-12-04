@@ -85,9 +85,8 @@ nav.scrolled .nav-logo-img{height:50px;}
 .hero-content{position:relative;z-index:3;max-width:850px;}
 .hero-content::before{content:'';position:absolute;inset:-48px -64px;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.78),rgba(255,255,255,0));pointer-events:none;}
 .hero-eye{font-family:var(--fm);font-size:.9rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);display:flex;align-items:center;gap:12px;margin-bottom:18px;opacity:0;animation:fadeUp .8s .2s forwards;}
-.hero-eye::before{content:'';width:36px;height:2px;background:var(--pink);}
 
-.hero-title{font-family:var(--fd);font-size:clamp(3.2rem,7vw,5rem);font-weight:700;line-height:1.05;margin-bottom:22px;opacity:0;animation:fadeUp .8s .4s forwards;color:var(--text-main);}
+.hero-title{font-family:var(--fd);font-size:clamp(2.3rem,4.4vw,3.4rem);font-weight:700;line-height:1.08;text-wrap:balance;margin-bottom:22px;opacity:0;animation:fadeUp .8s .4s forwards;color:var(--text-main);}
 .hero-title em{font-style:normal;color:var(--pink);font-weight:700;}
 
 .hero-desc{font-size:1.2rem;color:var(--text-muted);max-width:650px;font-weight:500;line-height:1.7;margin-bottom:34px;opacity:0;animation:fadeUp .8s .6s forwards;}
@@ -119,7 +118,7 @@ section{padding:85px var(--gutter);position:relative;z-index:2;}
 
 /* ── PROJECTS ── */
 #projects{background:var(--bg);}
-.featured{position:relative;border-radius:6px;overflow:hidden;height:450px;margin-bottom:12px;cursor:pointer;display:block;text-decoration:none;color:var(--white); box-shadow: 0 10px 30px rgba(0,0,0,0.08);}
+.featured{position:relative;border-radius:6px;overflow:hidden;min-height:450px;margin-bottom:12px;cursor:pointer;display:block;text-decoration:none;color:var(--white); box-shadow: 0 10px 30px rgba(0,0,0,0.08);}
 .feat-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 0.4s ease;}
 .featured:hover .feat-bg {transform: scale(1.03);}
 .feat-vig{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.8) 20%,transparent 100%),linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 50%);}
@@ -138,11 +137,20 @@ section{padding:85px var(--gutter);position:relative;z-index:2;}
 .proj-card:hover{transform:translateY(-4px);z-index:10;box-shadow:0 22px 45px rgba(0,0,0,.15);}
 .proj-img-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.75;transition:opacity .3s, transform .5s;}
 .proj-card:hover .proj-img-overlay{opacity:0.95; transform:scale(1.05);}
-.proj-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.1) 60%,transparent 100%);z-index:1;}
+.proj-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.25) 75%,transparent 100%);z-index:1;}
 .proj-accent{position:absolute;top:0;left:0;right:0;height:4px;z-index:2;}
 .proj-meta{position:absolute;bottom:0;left:0;right:0;padding:24px;z-index:3;transform:translateY(8px);transition:transform .3s;}
 .proj-card:hover .proj-meta{transform:translateY(0);}
-.proj-name{font-family:var(--fd);font-size:1.4rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:8px;}
+.proj-name{font-family:var(--fd);font-size:clamp(1.5rem,2vw,1.8rem);text-wrap:balance;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:8px;}
+.proj-card:hover .proj-grad,.proj-card:focus-visible .proj-grad{background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.85) 60%,rgba(0,0,0,.4) 100%);}
+.proj-kicker{text-shadow:0 1px 6px rgba(0,0,0,.8);}
+.proj-kicker,.feat-kicker{font-family:var(--fm);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:6px;}
+.feat-kicker{margin-bottom:10px;}
+.nowrap{white-space:nowrap;}
+.proj-impact,.feat-impact{font-family:var(--fd);font-weight:700;line-height:1.45;text-wrap:balance;}
+.proj-impact mark,.feat-impact mark{color:#fff;background:linear-gradient(104deg,rgba(214,19,106,0) 0.4%,rgba(214,19,106,.92) 2%,rgba(214,19,106,.92) 97%,rgba(214,19,106,0) 99.6%);padding:1px 6px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.proj-impact{font-size:1.05rem;margin-bottom:8px;}
+.feat-impact{font-size:clamp(1.1rem,1.5vw,1.35rem);max-width:560px;margin-bottom:26px;}
 .proj-desc{font-size:.9rem;font-weight:500;color:rgba(255,255,255,.8);line-height:1.5;max-height:0;overflow:hidden;transition:max-height .3s;}
 .proj-card:hover .proj-desc{max-height:70px;}
 .proj-acts{display:flex;gap:10px;margin-top:12px;opacity:0;transition:opacity .3s;}
@@ -500,8 +508,8 @@ html[data-theme="dark"] .about-badge{box-shadow:0 10px 25px rgba(0,0,0,.45);}
   <div class="hero-bg"></div>
   <div class="hero-content">
     <div class="hero-eye">Senior Experience Designer &middot; EA &middot; Vancouver</div>
-    <h1 class="hero-title">I design <br> <em>impactful</em> experiences that <em>thrive</em></h1>
-    <p class="hero-desc">I'm Vijit, a design leader with 10+ years of experience across three countries and several industries. Most of my work is taking complex systems and ambiguous problems and making them easy to use.</p>
+    <h1 class="hero-title">I take messy, <span class="nowrap">data-heavy</span> problems and turn them into products that <em>make sense and get built</em>.</h1>
+    <p class="hero-desc">Design Leader with 10+ years building and scaling data-driven, analytics, and AI-enabled platforms across gaming and enterprise.</p>
     <div class="hero-acts">
       <a href="#projects" class="btn-p">View Work</a>
       <button type="button" class="btn-s" data-ask-vijit>&#10022; Ask Vijit AI</button>
@@ -525,12 +533,12 @@ html[data-theme="dark"] .about-badge{box-shadow:0 10px 25px rgba(0,0,0,.45);}
     
     <div class="feat-body-split">
       <div class="feat-badge" style="background:var(--pink); align-self: flex-start;">Featured Project</div>
-      <h3 class="feat-title" style="color: var(--white);">Data Cafe – Designing the Backstage of AI</h3>
-      <p class="feat-desc" style="color: rgba(255,255,255,0.7);">Designing a self-serve onboarding system at EA that guides game teams to give their data meaning, so the AI tools built on top give answers people can trust.</p>
+      <div class="feat-kicker">EA &middot; Lead Experience Designer &middot; Ongoing</div>
+      <h3 class="feat-title" style="color: var(--white);">Data Cafe</h3>
+      <p class="feat-impact"><mark>Created a self-serve onboarding pipeline that grew platform users 60.2% month over month</mark></p>
       
       <div class="feat-tags">
         <span class="ftag">Service Design</span>
-        <span class="ftag">System Design</span>
         <span class="ftag">AI Readiness</span>
       </div>
       <div class="proj-acts">
@@ -560,12 +568,10 @@ html[data-theme="dark"] .about-badge{box-shadow:0 10px 25px rgba(0,0,0,.45);}
       <div class="proj-grad"></div>
       <div class="proj-accent" style="background:linear-gradient(to right,#5B7FD4,var(--pink));"></div>
       <div class="proj-meta">
-        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-          <span class="ftag" style="font-size:.65rem; padding:3px 8px; border-color: rgba(255,255,255,0.3);">Enterprise AI</span>
-          <span class="ftag" style="font-size:.65rem; padding:3px 8px; border-color: rgba(255,255,255,0.3);">Platform Design</span>
-        </div>
-        <div class="proj-name">EYQ – Enterprise AI Platform</div>
-        <div class="proj-desc">A governed AI marketplace for consultants to create and safely use AI skills</div>
+        <div class="proj-kicker">EY &middot; UX Lead</div>
+        <div class="proj-name">EYQ</div>
+        <div class="proj-impact"><mark>Reached 78% adoption across EY's practitioners worldwide</mark></div>
+        <div class="proj-desc">A governed marketplace where consultants have created and shared more than 50 AI skills.</div>
         <div class="proj-acts">
           <span class="pbtn pbtn-play">Learn More</span>
         </div>
@@ -577,13 +583,10 @@ html[data-theme="dark"] .about-badge{box-shadow:0 10px 25px rgba(0,0,0,.45);}
       <div class="proj-grad"></div>
       <div class="proj-accent" style="background:linear-gradient(to right,#2ecc8a,var(--pink));"></div>
       <div class="proj-meta">
-        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-          <span class="ftag" style="font-size:.65rem; padding:3px 8px; border-color: rgba(255,255,255,0.3);">AI/ML UX</span>
-          <span class="ftag" style="font-size:.65rem; padding:3px 8px; border-color: rgba(255,255,255,0.3);">B2B SaaS</span>
-          <span class="ftag" style="font-size:.65rem; padding:3px 8px; border-color: rgba(255,255,255,0.3);">Prototyping</span>
-        </div>
+        <div class="proj-kicker">EY &middot; UX Lead</div>
         <div class="proj-name">SaaS Contract Analyzer</div>
-        <div class="proj-desc">AI support for financial audits of SaaS contracts</div>
+        <div class="proj-impact"><mark>Cut SaaS contract audits from 4 weeks to 1</mark></div>
+        <div class="proj-desc">An AI audit tool that leaves the call with the auditor and keeps the model in the background. 80% of auditors adopted it.</div>
         <div class="proj-acts">
           <span class="pbtn pbtn-play">Learn More</span>
         </div>
@@ -595,12 +598,10 @@ html[data-theme="dark"] .about-badge{box-shadow:0 10px 25px rgba(0,0,0,.45);}
       <div class="proj-grad"></div>
       <div class="proj-accent" style="background:linear-gradient(to right,var(--pink),#FF9933);"></div>
       <div class="proj-meta">
-        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-          <span class="ftag" style="font-size:.65rem; padding:3px 8px; border-color: rgba(255,255,255,0.3);">UX Research</span>
-          <span class="ftag" style="font-size:.65rem; padding:3px 8px; border-color: rgba(255,255,255,0.3);">E-commerce</span>
-        </div>
+        <div class="proj-kicker">Spreetail &middot; UX Lead</div>
         <div class="proj-name">Listing Doctor</div>
-        <div class="proj-desc">Tracking and resolving listing errors on online marketplaces</div>
+        <div class="proj-impact"><mark>Raised active listings from 82% to 95% in three months</mark></div>
+        <div class="proj-desc">An error tracker that moved Spreetail's quality team off spreadsheets and saved about $1.8M in inventory value.</div>
         <div class="proj-acts">
           <span class="pbtn pbtn-play">Learn More</span>
         </div>
@@ -650,7 +651,7 @@ html[data-theme="dark"] .about-badge{box-shadow:0 10px 25px rgba(0,0,0,.45);}
     
     <div class="reveal">
       <div class="about-eye">About</div>
-      <h2 class="about-hl">These days I design the data and AI tools behind AAA games like FC and Battlefield.</h2>
+      <h2 class="about-hl">From front-end code in Tokyo to product design in Vancouver.</h2>
       <div class="about-body">
         <p>I started my career lost in the lines of JavaScript as a front-end engineer, but living in Tokyo changed everything. Thoughtful design was everywhere there, from convenience store packaging to the subway system, and it made me trade my keyboard for a sketchbook and leap into product design.</p>
         <p>I've spent 10+ years working in auditing, education, healthcare, and gaming, and the problems I like best are the messy, complicated ones that need to become simple. Good design, to me, is instinctive, iterative, and collaborative.</p>
