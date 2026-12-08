@@ -28,7 +28,63 @@
     </div>
   </header>
   <main>
-    <noscript><p class="no-script">This 3D prototype needs JavaScript. You can still <a href="../journey.html">read the illustrated journey</a>.</p></noscript>
+    <noscript><p class="no-script">The map is available below. Exploring a 3D scene requires JavaScript.</p></noscript>
+    <section class="journey-map" id="map-view" aria-labelledby="map-title">
+      <div class="map-intro">
+        <p class="eyebrow">AN INTERACTIVE JOURNEY</p>
+        <h1 id="map-title">From Thapar <span>to Vancouver.</span></h1>
+        <p>Follow my journey from engineering to design. Pick a place on the map to explore it in 3D with the little liver bird.</p>
+        <p class="map-status" id="map-status" role="status" hidden></p>
+        <div class="map-guide">
+          <img src="../journey-bird.svg" alt="" width="58" height="58">
+          <span>5 places <span aria-hidden="true">·</span> 1 journey</span>
+        </div>
+      </div>
+      <div class="map-frame">
+        <div class="map-world">
+          <div class="map-grid" aria-hidden="true"></div>
+          <svg class="map-land" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 72L70 48 125 67 175 57 225 89 281 99 316 136 354 151 373 185 345 213 310 234 293 281 266 308 245 369 227 402 205 391 191 350 167 327 154 288 120 271 83 274 51 252 0 260Z" fill="#e1c383" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M317 136L382 128 438 152 472 176 512 190 538 217 526 243 483 249 455 272 415 262 384 280 352 251 345 213 373 185 354 151Z" fill="#d2bd86" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M547 230L560 217 568 222 565 241 579 248 572 263 554 272 544 290 533 281 537 264 526 255Z M512 297L525 286 537 294 530 308 515 313 504 307Z" fill="#e5c692" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M667 77L719 58 778 73 831 55 900 78V251L875 267 849 267 829 290 800 301 786 334 762 346 747 324 727 315 709 289 679 280 658 255 627 246 623 222 641 206 637 170 651 148 643 119Z" fill="#dabc89" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M150 306C242 201 381 138 535 250C608 304 699 185 792 204C763 212 738 258 706 294C669 310 642 257 620 228" fill="none" stroke="#fff9e8" stroke-width="9" stroke-linecap="round"/>
+            <path d="M150 306C242 201 381 138 535 250C608 304 699 185 792 204C763 212 738 258 706 294C669 310 642 257 620 228" fill="none" stroke="#a43b4c" stroke-width="3" stroke-dasharray="8 12" stroke-linecap="round"/>
+          </svg>
+          <span class="map-water water-one" aria-hidden="true">INDIAN OCEAN</span>
+          <span class="map-water water-two" aria-hidden="true">PACIFIC OCEAN</span>
+          <span class="map-compass" aria-hidden="true">N<br>✦</span>
+          <a class="map-place place-thapar" href="?place=thapar">
+            <img src="../thapar-admin-manga.svg" alt="">
+            <span class="place-number" aria-hidden="true">01</span>
+            <span class="place-copy"><small>INDIA</small><strong>Thapar</strong><span>THE FOUNDATION →</span></span>
+          </a>
+          <a class="map-place place-tokyo" href="?place=tokyo">
+            <img src="../tokyo-sunset.svg" alt="">
+            <span class="place-number" aria-hidden="true">02</span>
+            <span class="place-copy"><small>JAPAN</small><strong>Tokyo</strong><span>THE NEXT STEP →</span></span>
+          </a>
+          <a class="map-place place-maryland" href="?place=maryland">
+            <img src="../maryland-campus.svg" alt="">
+            <span class="place-number" aria-hidden="true">03</span>
+            <span class="place-copy"><small>UNITED STATES</small><strong>Maryland</strong><span>STUDYING HCI →</span></span>
+          </a>
+          <a class="map-place place-lincoln" href="?place=lincoln">
+            <img src="../lincoln-capitol.svg" alt="">
+            <span class="place-number" aria-hidden="true">04</span>
+            <span class="place-copy"><small>UNITED STATES</small><strong>Lincoln</strong><span>DESIGN AT SPREETAIL →</span></span>
+          </a>
+          <a class="map-place place-vancouver" href="?place=vancouver">
+            <img src="../vancouver-sunset.svg" alt="">
+            <span class="place-number" aria-hidden="true">05</span>
+            <span class="place-copy"><small>CANADA</small><strong>Vancouver</strong><span>CCI, EY &amp; EA →</span></span>
+          </a>
+        </div>
+        <div class="map-caption"><span>THE JOURNEY</span><span>SELECT A PLACE TO EXPLORE</span></div>
+      </div>
+    </section>
+    <div id="scene-view" hidden>
+    <a class="map-return" href="index.html">← Back to map</a>
     <div class="game-header">
       <div>
         <p class="eyebrow">AN INTERACTIVE JOURNEY</p>
@@ -68,8 +124,9 @@
         </div>
         <div class="destinations" aria-label="Explore objects">
         </div>
-        <p class="prototype-note">A 3D journey made in Blender. <a href="../journey.html">View the illustrated journey</a></p>
+        <p class="prototype-note">A 3D journey made in Blender.</p>
       </section>
+    </div>
     </div>
   </main>
 </body>

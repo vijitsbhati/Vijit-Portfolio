@@ -274,6 +274,6 @@ export function startGame(model, placeId) {
 
   start().catch((error) => {
     console.error('Unable to start the 3D scene:', error);
-    loading.textContent = 'The 3D scene could not load. Your browser may not support WebGL. Return to the illustrated journey using the link above.';
+    loading.textContent = 'The 3D scene could not load. Your browser may not support WebGL. Choose another place using the map link above.';
   });
 }
