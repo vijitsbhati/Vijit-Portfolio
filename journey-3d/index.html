@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Explore the journey in 3D | Vijit Bhati</title>
+  <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+  <script src="loader.js" defer></script>
+  <noscript><style>#loading{display:none}</style></noscript>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="../index.html#about" aria-label="Vijit Bhati, back to About">
+      <img src="../logo-vb.svg" alt="" width="50" height="50">
+    </a>
+    <div class="header-actions">
+      <a class="back-link" href="../index.html#about">← Back to About</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <noscript><p class="no-script">This 3D prototype needs JavaScript. You can still <a href="../journey.html">read the illustrated journey</a>.</p></noscript>
+    <div class="game-header">
+      <div>
+        <p class="eyebrow">AN INTERACTIVE JOURNEY</p>
+        <h1>Explore <span id="place-name">Thapar</span><span>.</span></h1>
+      </div>
+      <p id="place-intro">Meet a little bird at the start of my journey.</p>
+    </div>
+    <nav class="places" aria-label="Choose a destination">
+      <a href="?place=thapar" data-place="thapar">Thapar</a>
+      <a href="?place=tokyo" data-place="tokyo">Tokyo</a>
+      <a href="?place=maryland" data-place="maryland">Maryland</a>
+      <a href="?place=lincoln" data-place="lincoln">Lincoln</a>
+      <a href="?place=vancouver" data-place="vancouver">Vancouver</a>
+    </nav>
+    <div class="layout">
+      <section class="world" aria-label="Thapar 3D scene">
+        <div id="viewport" tabindex="0" role="application" aria-label="3D Thapar scene" aria-describedby="instructions">
+          <p id="loading" role="status">Building the world…</p>
+        </div>
+        <span class="world-tag">PATIALA · INDIA</span>
+        <p class="world-hint">Drag to look around · click the ground to walk</p>
+      </section>
+      <section class="story" aria-labelledby="story-title">
+        <p class="eyebrow">A LITTLE ADVENTURE</p>
+        <h2 id="story-title">Hello, Thapar!</h2>
+        <div class="story-message" aria-live="polite">
+          <p id="message">Take the bird to the notebook or the flowers to see what happens.</p>
+          <a id="story-link" hidden></a>
+        </div>
+        <p id="instructions">Click or tap the ground to walk. Focus the scene and use arrow keys or WASD, and press E to explore nearby.</p>
+        <div class="touch-controls" aria-label="Movement controls">
+          <button type="button" data-move="up" aria-label="Walk forward" disabled>↑</button>
+          <button type="button" data-move="left" aria-label="Walk left" disabled>←</button>
+          <button type="button" data-move="down" aria-label="Walk backward" disabled>↓</button>
+          <button type="button" data-move="right" aria-label="Walk right" disabled>→</button>
+          <button type="button" id="interact" disabled>Explore nearby</button>
+        </div>
+        <div class="destinations" aria-label="Explore objects">
+        </div>
+        <p class="prototype-note">A 3D journey made in Blender. <a href="../journey.html">View the illustrated journey</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

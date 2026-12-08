@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Thapar administration block</title>
+  <desc id="description">A colorful illustrated view of the administration block with its red central facade, tall pale tower, wide entrance canopy and reflecting pool.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#519cce"/><stop offset="1" stop-color="#d8eff1"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#1871a9"/><stop offset="1" stop-color="#55b5cd"/></linearGradient>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#192b3a" opacity=".3"/></pattern>
+    <pattern id="brick" width="45" height="22" patternUnits="userSpaceOnUse"><path d="M0 0H45M0 11H45M22 0V11M0 11V22M45 11V22" fill="none" stroke="#632e33" stroke-width="1" opacity=".55"/></pattern>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#132b36" stroke-width="2" opacity=".22"/></pattern>
+    <pattern id="lattice" width="28" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L14 13 0 26M28 0L14 13 28 26M0 0H28M0 26H28" fill="none" stroke="#592e32" stroke-width="4"/></pattern>
+    <pattern id="windows" width="47" height="64" patternUnits="userSpaceOnUse"><rect x="7" y="6" width="27" height="53" fill="#527074" stroke="#28333a" stroke-width="4"/><path d="M20 6V59M7 32H34" stroke="#c8d8ca" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <path d="M0 0H1200V310H0Z" fill="url(#dots)" opacity=".38"/>
+  <path d="M0 83C99 35 159 88 241 56S385 34 449 61M738 87C829 48 877 79 946 49S1098 25 1200 61" fill="none" stroke="#f8f6df" stroke-width="24" opacity=".7"/>
+  <g stroke="#202832" stroke-linejoin="round">
+    <path d="M0 305L245 270 506 280V510H0Z" fill="#ead49a" stroke-width="5"/>
+    <path d="M0 328L245 293 506 304V450H0Z" fill="url(#windows)" stroke-width="3"/>
+    <path d="M782 278L1200 290V515H782Z" fill="#ead49a" stroke-width="5"/>
+    <path d="M790 312L1200 321V451H790Z" fill="url(#windows)" stroke-width="3"/>
+    <path d="M387 161L640 178V479H387Z" fill="#bb6054" stroke-width="6"/>
+    <path d="M387 161L640 178V479H387Z" fill="url(#brick)" stroke="none"/>
+    <path d="M404 181C430 178 438 191 462 188S493 190 513 194 548 189 571 196 609 195 635 199" fill="none" stroke="#6b3436" stroke-width="5"/>
+    <path d="M467 265H626V448H467Z" fill="#dfceac" stroke-width="5"/>
+    <path d="M480 277H613V444H480Z" fill="#466b7b" stroke-width="5"/>
+    <path d="M524 277V444M569 277V444M480 320H613M480 365H613M480 410H613" fill="none" stroke="#c4d2c9" stroke-width="7"/>
+    <path d="M634 56L675 16V451H634Z" fill="#dedfd3" stroke-width="5"/>
+    <path d="M675 110L813 123V478H675Z" fill="#d3a988" stroke-width="6"/>
+    <path d="M675 110L813 123 797 137 675 126Z" fill="#a9544b" stroke-width="4"/>
+    <path d="M762 145L797 147V432H762Z" fill="#426374" stroke-width="4"/>
+    <path d="M762 185H797M762 229H797M762 273H797M762 317H797M762 361H797" fill="none" stroke="#c1d4d0" stroke-width="3"/>
+    <path d="M55 386L1140 386 1193 419 7 419Z" fill="#b6544d" stroke-width="6"/>
+    <path d="M7 419H1193L1083 460H119Z" fill="#f3e7c7" stroke-width="6"/>
+    <path d="M7 419H1193L1083 460H119Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M135 460H1080V557H135Z" fill="#e1c9a8" stroke-width="4"/>
+    <path d="M149 460H403V543H149ZM843 460H1066V543H843Z" fill="url(#lattice)" stroke-width="3"/>
+    <path d="M438 460H753V549H438Z" fill="#23363c" stroke-width="5"/>
+    <path d="M504 460V542M568 460V542M632 460V542M696 460V542" fill="none" stroke="#78928e" stroke-width="4"/>
+    <path d="M424 552H767L801 569H392Z" fill="#a55b50" stroke-width="5"/>
+    <path d="M0 567Q251 531 457 573T1200 562V622H0Z" fill="#315c43" stroke-width="6"/>
+    <path d="M0 583Q255 550 459 589T1200 576" fill="none" stroke="#7ea35a" stroke-width="13" stroke-linecap="round" stroke-dasharray="4 13"/>
+    <path d="M0 616Q420 567 1200 590V700H0Z" fill="#e7a58d" stroke-width="6"/>
+    <path d="M0 645Q446 589 1200 614V700H0Z" fill="url(#water)" stroke-width="6"/>
+    <path d="M44 679Q313 635 560 642M680 650Q938 631 1148 645" fill="none" stroke="#bce3e3" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g fill="#315c43" stroke="#202832" stroke-width="4">
+    <path d="M74 342L57 535H87L92 341Z" fill="#765548"/>
+    <path d="M0 263Q22 213 68 238Q101 192 137 236Q190 228 197 273Q178 299 143 298Q126 329 94 311Q60 328 46 307Q9 316 0 298Z"/>
+    <path d="M1096 316L1081 521H1109L1115 313Z" fill="#765548"/>
+    <path d="M1009 274Q1037 244 1065 263Q1083 227 1110 253Q1150 236 1163 272Q1190 258 1200 281V325Q1174 340 1155 324Q1121 348 1095 323Q1067 337 1045 318Q1016 323 1009 296Z"/>
+    <path d="M278 519L285 457H293L301 519Z" fill="#765548"/>
+    <circle cx="289" cy="455" r="34" fill="#759b54"/>
+    <circle cx="255" cy="490" r="25" fill="#658b4d"/>
+    <circle cx="323" cy="491" r="25" fill="#658b4d"/>
+    <path d="M919 519L926 458H934L942 519Z" fill="#765548"/>
+    <circle cx="930" cy="456" r="34" fill="#759b54"/>
+    <circle cx="899" cy="491" r="24" fill="#658b4d"/>
+    <circle cx="961" cy="491" r="24" fill="#658b4d"/>
+  </g>
+  <g fill="#fcf5dd" stroke="#693a36" stroke-width=".5" font-family="Georgia,serif" font-size="18" font-weight="bold" letter-spacing="2">
+    <text x="600" y="411" text-anchor="middle" textLength="730" lengthAdjust="spacingAndGlyphs">THAPAR INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</text>
+  </g>
+  <g fill="none" stroke="#fbf8e9" stroke-width="3" opacity=".7">
+    <path d="M4 23L297 94M13 44L261 109M1198 18L926 89M1197 39L960 102"/>
+  </g>
+</svg>

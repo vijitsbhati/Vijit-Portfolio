@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f0e5">
+  <title>From Thapar to Vancouver | Vijit Bhati</title>
+  <meta name="description" content="Vijit Bhati's journey from computer science at Thapar to design across Tokyo, the United States and Vancouver.">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="journey-map.css">
+  <link rel="stylesheet" href="journey-game.css">
+  <script src="journey.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to story</a>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Vijit <span>Bhati</span><span class="dot">.</span></a>
+    <div class="topbar-right">
+      <span class="edition">A portfolio in chapters <span> / 01</span></span>
+      <a class="back-link" href="index.html">Back to portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="story">
+    <section class="journey-map" aria-labelledby="map-title" hidden>
+      <div class="map-intro">
+        <p class="map-kicker">THE JOURNEY <span>✦</span> INDIA → JAPAN → USA → CANADA</p>
+        <h1 id="map-title">A journey <em>in the making.</em></h1>
+        <p>Meet your little guide and follow my journey from Thapar to Vancouver, one stop at a time.</p>
+        <button class="journey-start" type="button">Start the journey <span aria-hidden="true">→</span></button>
+        <p class="map-hint">Or pick any place on the map.</p>
+        <p class="map-hint"><a href="journey-3d/index.html">Explore the journey in 3D ↗</a></p>
+        <div class="map-legend"><span>05</span> FIVE PLACES <i></i> ONE JOURNEY</div>
+      </div>
+      <div class="map-frame">
+        <div class="map-world">
+          <div class="map-grid" aria-hidden="true"></div>
+          <svg class="map-land" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 72L70 48 125 67 175 57 225 89 281 99 316 136 354 151 373 185 345 213 310 234 293 281 266 308 245 369 227 402 205 391 191 350 167 327 154 288 120 271 83 274 51 252 0 260Z" fill="#e1c383" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M317 136L382 128 438 152 472 176 512 190 538 217 526 243 483 249 455 272 415 262 384 280 352 251 345 213 373 185 354 151Z" fill="#d2bd86" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M547 230L560 217 568 222 565 241 579 248 572 263 554 272 544 290 533 281 537 264 526 255Z M512 297L525 286 537 294 530 308 515 313 504 307Z" fill="#e5c692" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M667 77L719 58 778 73 831 55 900 78V251L875 267 849 267 829 290 800 301 786 334 762 346 747 324 727 315 709 289 679 280 658 255 627 246 623 222 641 206 637 170 651 148 643 119Z" fill="#dabc89" stroke="#283b49" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M150 306C242 201 381 138 535 250C608 304 699 185 792 204C763 212 738 258 706 294C669 310 642 257 620 228" fill="none" stroke="#fff9e8" stroke-width="9" stroke-linecap="round"/>
+            <path d="M150 306C242 201 381 138 535 250C608 304 699 185 792 204C763 212 738 258 706 294C669 310 642 257 620 228" fill="none" stroke="#a43b4c" stroke-width="3" stroke-dasharray="8 12" stroke-linecap="round"/>
+          </svg>
+          <span class="map-water water-one" aria-hidden="true">INDIAN OCEAN</span>
+          <span class="map-water water-two" aria-hidden="true">PACIFIC OCEAN</span>
+          <span class="map-compass" aria-hidden="true">N<br>✦</span>
+          <button class="map-place place-thapar" type="button" data-destination="thapar" aria-label="Explore Thapar University, India">
+            <span class="place-image thapar-image"></span>
+            <span class="place-number">01</span>
+            <span class="place-copy"><small>INDIA</small><strong>Thapar</strong><span>THE FOUNDATION ↗</span></span>
+          </button>
+          <button class="map-place place-tokyo" type="button" data-destination="tokyo" aria-label="Explore Tokyo, Japan">
+            <span class="place-image tokyo-image"></span>
+            <span class="place-number">02</span>
+            <span class="place-copy"><small>JAPAN</small><strong>Tokyo</strong><span>THE NEXT STEP ↗</span></span>
+          </button>
+          <button class="map-place place-maryland" type="button" data-destination="maryland" aria-label="Explore University of Maryland, United States">
+            <span class="place-image maryland-image"></span>
+            <span class="place-number">03</span>
+            <span class="place-copy"><small>UNITED STATES</small><strong>Maryland</strong><span>STUDYING HCI ↗</span></span>
+          </button>
+          <button class="map-place place-lincoln" type="button" data-destination="lincoln" aria-label="Explore Lincoln, Nebraska">
+            <span class="place-image lincoln-image"></span>
+            <span class="place-number">04</span>
+            <span class="place-copy"><small>UNITED STATES</small><strong>Lincoln</strong><span>DESIGN AT SPREETAIL ↗</span></span>
+          </button>
+          <button class="map-place place-vancouver" type="button" data-destination="vancouver" aria-label="Explore Vancouver, Canada">
+            <span class="place-image vancouver-image"></span>
+            <span class="place-number">05</span>
+            <span class="place-copy"><small>CANADA</small><strong>Vancouver</strong><span>CCI, EY &amp; EA ↗</span></span>
+          </button>
+        </div>
+        <div class="map-frame-caption"><span>AN ILLUSTRATED MAP</span><span>SELECT A PLACE TO ZOOM IN</span></div>
+      </div>
+    </section>
+
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="eyebrow"><span class="eyebrow-number">01</span> THE BEGINNING <span class="eyebrow-line"></span> INDIA → JAPAN</p>
+        <h1 id="cover-title">Before the <span>design</span> came the code<span class="period">.</span></h1>
+        <p class="cover-intro">A computer science degree, a new city, and a first chapter in front-end engineering.</p>
+        <a class="read-link" href="#chapter"><span class="read-arrow" aria-hidden="true">↓</span><span>START THE STORY <small>SCROLL TO READ</small></span></a>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <div class="cover-orbit orbit-one"></div>
+        <div class="cover-orbit orbit-two"></div>
+        <div class="cover-sun"></div>
+        <div class="cover-stamp">CHAPTER<br><strong>01</strong></div>
+        <svg class="cover-illustration" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M75 382L267 487 451 384 259 277 75 382Z" fill="#17171D"/>
+          <path d="M87 374L267 473 438 378 258 280 87 374Z" fill="#f3ddd1"/>
+          <path d="M115 362L265 444 414 361 263 279 115 362Z" fill="#eea9b5" stroke="#17171D" stroke-width="4"/>
+          <path d="M155 188L324 280V379L155 287V188Z" fill="#f8f2e7" stroke="#17171D" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M324 280L368 255V354L324 379V280Z" fill="#efb4c0" stroke="#17171D" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M155 188L200 164 368 255 324 280 155 188Z" fill="#fffaf0" stroke="#17171D" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M180 227L297 290M180 244L268 291M180 261L286 319" stroke="#17171D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M173 365L253 410 331 367 251 323 173 365Z" fill="#faf6ed" stroke="#17171D" stroke-width="4"/>
+          <path d="M206 365L252 389 297 365 251 341 206 365Z" fill="#ed7195"/>
+          <path d="M358 160L358 205M337 182H380M125 131L125 159M111 145H139" stroke="#17171D" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="368" cy="152" r="7" fill="#ec5080"/>
+          <circle cx="132" cy="173" r="5" fill="#17171D"/>
+          <path d="M81 242C96 205 114 179 143 154" stroke="#17171D" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"/>
+          <path d="M391 295C421 273 438 246 447 216" stroke="#17171D" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"/>
+        </svg>
+        <span class="art-caption">THE FIRST PAGE <span>↗</span></span>
+      </div>
+      <div class="cover-footer"><span>VIJIT BHATI'S JOURNEY</span><span>THE JOURNEY &nbsp; / &nbsp; 05 LOCATIONS</span></div>
+    </section>
+
+    <section class="chapter" id="chapter" aria-label="Chapter story">
+      <button class="map-return" type="button" hidden>← Back to map</button>
+      <section class="adventure" aria-labelledby="adventure-title" hidden>
+        <div class="adventure-top">
+          <span>VIJIT'S JOURNEY <span aria-hidden="true">✦</span> A LITTLE ADVENTURE</span>
+          <span class="adventure-progress"></span>
+        </div>
+        <div class="adventure-layout">
+          <div class="adventure-scene" tabindex="0" role="group" aria-label="Explore the city" aria-describedby="game-instructions">
+            <div class="scene-landscape" aria-hidden="true"></div>
+            <div class="scene-ground" aria-hidden="true"></div>
+            <div class="scene-decor" aria-hidden="true"></div>
+            <div class="scene-hotspots"></div>
+            <div class="bird" aria-hidden="true"><img src="journey-bird.svg" alt=""></div>
+            <span class="scene-place" aria-hidden="true"></span>
+          </div>
+          <div class="adventure-copy">
+            <p class="adventure-kicker"></p>
+            <h2 id="adventure-title" tabindex="-1"></h2>
+            <div class="adventure-story" aria-live="polite" aria-atomic="true">
+              <p class="moment-label"></p>
+              <h3 class="moment-title"></h3>
+              <p class="moment-text"></p>
+            </div>
+            <p class="adventure-steps" aria-live="polite"></p>
+            <p id="game-instructions" class="adventure-hint">Click a spot to walk, then select an object to explore it. Or focus the scene and use arrow keys and E.</p>
+            <div class="game-controls" role="group" aria-label="Bird controls">
+              <button type="button" class="move-left" aria-label="Walk left">←</button>
+              <button type="button" class="move-right" aria-label="Walk right">→</button>
+              <button type="button" class="interact-nearby">Explore nearby</button>
+            </div>
+            <div class="adventure-actions">
+              <button class="adventure-previous" type="button">← Previous place</button>
+              <button class="adventure-next" type="button">Next place →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <p class="full-story-label" hidden>THE FULL CHAPTER <span aria-hidden="true">↓</span></p>
+      <div class="section-head">
+        <div><p class="section-label"><span>✦</span> THE STORY SO FAR</p><h2 id="chapter-title">Five places.<br><em>One journey.</em></h2></div>
+        <p>From computer science at Thapar to product design in Vancouver.</p>
+      </div>
+
+      <div class="comic-grid">
+        <article class="panel university">
+          <div class="panel-top"><span>01 / THE FOUNDATION</span><span>INDIA</span></div>
+          <div class="university-art">
+            <img src="thapar-admin-manga.svg" alt="Color illustration of Thapar's administration block">
+            <div class="art-note">THAPAR · PATIALA <span>↗</span></div>
+          </div>
+          <div class="panel-copy">
+            <span class="location-tag">THAPAR UNIVERSITY · INDIA</span>
+            <h3 tabindex="-1">Learning to build<span>.</span></h3>
+            <p>I studied computer science at Thapar University, earning a Bachelor of Engineering.</p>
+            <p class="panel-index">THE FOUNDATION &nbsp; / &nbsp; 01</p>
+          </div>
+        </article>
+
+        <article class="panel transition-panel">
+          <div class="panel-top"><span>02 / THE MOVE</span><span>A NEW CHAPTER</span></div>
+          <div class="route-art" aria-hidden="true">
+            <span class="route-label route-start">INDIA <small>THE START</small></span>
+            <svg viewBox="0 0 380 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M25 122C103 119 117 29 194 51C259 70 284 126 349 47" stroke="#17171D" stroke-width="3" stroke-dasharray="7 9"/>
+              <circle cx="25" cy="122" r="8" fill="#f04a83" stroke="#17171D" stroke-width="3"/>
+              <circle cx="349" cy="47" r="8" fill="#f04a83" stroke="#17171D" stroke-width="3"/>
+              <path d="M187 51L219 33 209 55 197 59 195 72 187 51Z" fill="#f04a83" stroke="#17171D" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <span class="route-label route-end">TOKYO <small>THE NEXT STEP</small></span>
+          </div>
+          <div class="transition-copy">
+            <p class="handwritten">Next stop, Tokyo.</p>
+            <p>From university in India to a front-end engineering role in Japan.</p>
+          </div>
+        </article>
+
+        <article class="panel tokyo">
+          <div class="panel-top"><span>03 / THE FIRST ROLE IN TOKYO</span><span>JAPAN · 2014</span></div>
+          <div class="tokyo-scene" aria-label="An illustrated sunset over Tokyo with Mount Fuji, Tokyo Tower, and cherry blossoms">
+            <div class="scene-perspective" aria-hidden="true">
+              <div class="scene-world" id="scene-world">
+                <div class="ground"></div>
+                <div class="road road-horizontal"></div>
+                <div class="road road-vertical"></div>
+                <div class="building b1"><i class="front"></i><i class="side"></i><i class="roof"></i></div>
+                <div class="building b2"><i class="front"></i><i class="side"></i><i class="roof"></i></div>
+                <div class="tower">
+                  <svg viewBox="0 0 100 250" class="tower-face" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 4V30M45 27H55" fill="none" stroke="#172333" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M45 29H55L59 73 66 114 91 231H9L34 114 41 73Z" fill="#ec694d" stroke="#172333" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M20 184H80L85 210H15ZM32 123H68L72 145H28ZM39 69H61L63 88H37Z" fill="#fbe8c7" stroke="#172333" stroke-width="3"/>
+                    <path d="M10 230L83 109M90 230L17 109M19 183L68 120M81 183L32 120M35 119L63 70M65 119L37 70M16 210H84M25 168H75M31 143H69M35 107H65" fill="none" stroke="#172333" stroke-width="2.5"/>
+                    <path d="M30 102H70V119H30ZM35 61H65V75H35Z" fill="#fff1d2" stroke="#172333" stroke-width="4"/>
+                    <path d="M28 103H72M33 62H67" stroke="#ee694d" stroke-width="5"/>
+                    <path d="M38 230V218C38 211 43 206 50 206S62 211 62 218V230" fill="#85bdb7" stroke="#172333" stroke-width="3"/>
+                  </svg>
+                </div>
+                <div class="building b4"><i class="front"></i><i class="side"></i><i class="roof"></i></div>
+                <div class="building b5"><i class="front"></i><i class="side"></i><i class="roof"></i></div>
+                <div class="sakura sakura-one">
+                  <svg viewBox="0 0 120 160" class="sakura-face" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M53 154L56 97 41 73M64 154L62 101 81 72" fill="none" stroke="#4d3039" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M14 82C3 68 13 52 27 52 25 36 42 27 54 35 64 18 82 25 86 39 104 34 113 49 107 62 121 72 112 90 98 91 91 106 75 106 65 96 53 109 38 102 34 93 23 98 13 94 14 82Z" fill="#f59db5" stroke="#172333" stroke-width="3"/>
+                    <path d="M28 58C35 49 43 53 45 58M66 40C73 35 80 40 81 46M88 75C97 68 103 72 104 78M39 83C46 77 52 79 56 85" fill="none" stroke="#fff1df" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="62" cy="65" r="4" fill="#db5c84"/><circle cx="26" cy="77" r="3" fill="#db5c84"/><circle cx="90" cy="54" r="3" fill="#db5c84"/>
+                  </svg>
+                </div>
+                <div class="sakura sakura-two">
+                  <svg viewBox="0 0 120 160" class="sakura-face" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M53 154L56 97 41 73M64 154L62 101 81 72" fill="none" stroke="#4d3039" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M14 82C3 68 13 52 27 52 25 36 42 27 54 35 64 18 82 25 86 39 104 34 113 49 107 62 121 72 112 90 98 91 91 106 75 106 65 96 53 109 38 102 34 93 23 98 13 94 14 82Z" fill="#f7b3c2" stroke="#172333" stroke-width="3"/>
+                    <path d="M28 58C35 49 43 53 45 58M66 40C73 35 80 40 81 46M88 75C97 68 103 72 104 78M39 83C46 77 52 79 56 85" fill="none" stroke="#fff1df" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="62" cy="65" r="4" fill="#db5c84"/><circle cx="26" cy="77" r="3" fill="#db5c84"/><circle cx="90" cy="54" r="3" fill="#db5c84"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <span class="scene-label" aria-hidden="true">TOKYO <small>東京</small></span>
+            <div class="scene-controls" role="group" aria-label="Rotate the Tokyo scene" hidden>
+              <span>EXPLORE THE SCENE</span>
+              <button type="button" data-rotate="-20" aria-label="Rotate scene left">←</button>
+              <button type="button" data-rotate="20" aria-label="Rotate scene right">→</button>
+              <button type="button" data-reset aria-label="Reset scene rotation">↺</button>
+            </div>
+          </div>
+          <div class="panel-copy tokyo-copy">
+            <div>
+              <span class="location-tag">HIKARI TSUSHIN · TOKYO</span>
+              <h3 tabindex="-1">Hello, Tokyo<span>.</span></h3>
+            </div>
+            <div>
+              <p>In 2014, I joined Hikari Tsushin as a front-end engineer. I worked on web products and the front end of a CRM system.</p>
+              <p class="panel-index">A NEW CITY &nbsp; / &nbsp; 03</p>
+            </div>
+          </div>
+          <div class="design-turn">
+            <div class="design-art" aria-hidden="true">
+              <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M37 69L147 43 171 144 62 171Z" fill="#f3bd75" stroke="#172333" stroke-width="5"/>
+                <path d="M51 80L136 60 151 126 67 147Z" fill="#fff3da" stroke="#172333" stroke-width="4"/>
+                <path d="M66 95L125 80M70 111L116 99M74 127L132 112" stroke="#d45c64" stroke-width="5" stroke-linecap="round"/>
+                <path d="M195 39H319V158H195Z" fill="#f8e9d8" stroke="#172333" stroke-width="5"/>
+                <path d="M210 54H304V112H210Z" fill="#9fcbd1" stroke="#172333" stroke-width="4"/>
+                <path d="M257 54V112M211 83H303" stroke="#172333" stroke-width="3"/>
+                <path d="M212 135H300" stroke="#d45c64" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="221" cy="147" r="4" fill="#172333"/><circle cx="291" cy="147" r="4" fill="#172333"/>
+                <path d="M177 30V13M169 21H185M326 28V12M318 20H334" stroke="#172333" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="design-copy">
+              <p class="section-label">TOKYO <span>✦</span> A NEW INTEREST</p>
+              <h4>Noticing design everywhere.</h4>
+              <p>Living in Tokyo, I began noticing design in everyday things, from convenience store packaging to the subway. My interest in product design grew.</p>
+            </div>
+          </div>
+        </article>
+        <article class="panel maryland">
+          <div class="panel-top"><span>04 / STUDYING DESIGN</span><span>UNITED STATES</span></div>
+          <div class="maryland-art">
+            <img src="maryland-campus.svg" alt="Illustration of the University of Maryland campus with a red M-shaped flower bed">
+            <div class="art-note">COLLEGE PARK · MARYLAND <span>↗</span></div>
+          </div>
+          <div class="panel-copy maryland-copy">
+            <span class="location-tag">UNIVERSITY OF MARYLAND · COLLEGE PARK</span>
+            <h3 tabindex="-1">Next, Maryland<span>.</span></h3>
+            <p>I moved to the US and earned a master's in human-computer interaction at the University of Maryland.</p>
+            <p class="panel-index">STUDYING HCI &nbsp; / &nbsp; 04</p>
+          </div>
+        </article>
+        <article class="panel lincoln">
+          <div class="panel-top"><span>05 / DESIGNING FOR E-COMMERCE</span><span>LINCOLN · NEBRASKA</span></div>
+          <div class="lincoln-art">
+            <img src="lincoln-capitol.svg" alt="Illustration of the Nebraska State Capitol in Lincoln">
+            <div class="art-note">LINCOLN · NEBRASKA <span>↗</span></div>
+          </div>
+          <div class="panel-copy lincoln-copy">
+            <span class="location-tag">SPREETAIL · UX DESIGNER</span>
+            <h3 tabindex="-1">Hello, Lincoln<span>.</span></h3>
+            <p>My first UX designer role was at Spreetail in Lincoln, Nebraska. I worked on internal e-commerce marketplace tools and helped scale a design system.</p>
+            <a class="lincoln-link" href="case-studies.html#listing">EXPLORE LISTING DOCTOR ↗</a>
+            <p class="panel-index">FIRST DESIGN ROLE &nbsp; / &nbsp; 05</p>
+          </div>
+        </article>
+        <article class="panel vancouver">
+          <div class="panel-top"><span>06 / THE VANCOUVER CHAPTER</span><span>BRITISH COLUMBIA · CANADA</span></div>
+          <div class="vancouver-art">
+            <img src="vancouver-sunset.svg" alt="Illustration of the Vancouver waterfront and skyline at sunset">
+            <div class="art-note">VANCOUVER · CANADA <span>↗</span></div>
+          </div>
+          <div class="panel-copy vancouver-copy">
+            <span class="location-tag">EDTECH · ENTERPRISE · GAMING</span>
+            <h3 tabindex="-1">Next, Vancouver<span>.</span></h3>
+            <p>In British Columbia, I worked on learning products, enterprise tools and, now, platforms for game teams.</p>
+          </div>
+          <div class="vancouver-jobs">
+            <section class="vancouver-job">
+              <p class="job-number">01 / 2020–2021</p>
+              <h4>CCI Learning</h4>
+              <p>At CCI Learning in Langley, I designed edtech products and worked on a design system.</p>
+            </section>
+            <section class="vancouver-job">
+              <p class="job-number">02 / 2021–2024</p>
+              <h4>EY</h4>
+              <p>At EY's innovation incubator, I worked on enterprise data and AI products, including EYQ.</p>
+              <a href="case-studies.html#eyq">EXPLORE EYQ ↗</a>
+            </section>
+            <section class="vancouver-job">
+              <p class="job-number">03 / 2024–PRESENT</p>
+              <h4>Electronic Arts</h4>
+              <p>At EA, I design data and analytics experiences that support game teams.</p>
+              <a href="case-studies.html#datacafe">EXPLORE DATA CAFE ↗</a>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ending" aria-label="End of chapter">
+      <div class="ending-number" aria-hidden="true">01</div>
+      <div class="ending-copy">
+        <p class="section-label">END OF CHAPTER ONE <span>✦</span></p>
+        <h2>More pages<br><em>to come.</em></h2>
+        <p>This is where the story begins. There’s more to it than code.</p>
+        <a href="index.html#projects">EXPLORE MY WORK <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="ending-side" aria-hidden="true">TO BE CONTINUED / VIJIT BHATI</span>
+    </section>
+  </main>
+  <footer class="footer"><span>VIJIT BHATI <span>✦</span> A PORTFOLIO IN CHAPTERS</span><span>SCENES ARE ILLUSTRATIVE</span><a href="#story">BACK TO THE TOP ↑</a></footer>
+</body>
+</html>

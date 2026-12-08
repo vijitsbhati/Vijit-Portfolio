@@ -1,0 +1,55 @@
+.adventure[hidden],.full-story-label[hidden]{display:none}
+.journey-start{display:inline-flex;align-items:center;gap:35px;margin-top:24px;padding:15px 19px;border:2px solid #172333;background:#172333;color:#fff9e9;font-size:12px;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 #df8d89}
+.journey-start:hover{background:#a8204c}
+.map-intro .map-hint{margin-top:13px;font-size:12px;color:#625052}
+.map-legend{margin-top:22px}
+.adventure{max-width:1200px;margin:0 auto 60px;border:3px solid #172333;background:#fff9e9;box-shadow:6px 6px 0 #172333}
+.adventure-top{display:flex;justify-content:space-between;gap:16px;padding:15px 20px;background:#172333;color:#fff9e9;font-size:10px;font-weight:800;letter-spacing:.13em}
+.adventure-top span span{color:#f5aeaa}
+.adventure-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.7fr)}
+.adventure-scene{--scene-image:url("thapar-admin-manga.svg");position:relative;min-height:570px;overflow:hidden;border-right:3px solid #172333;background:#99ccd3;cursor:crosshair;touch-action:manipulation}
+.adventure-scene:focus-visible{outline:4px solid #a8204c;outline-offset:-6px}
+.adventure-scene[data-place="tokyo"]{--scene-image:url("tokyo-sunset.svg")}
+.adventure-scene[data-place="maryland"]{--scene-image:url("maryland-campus.svg")}
+.adventure-scene[data-place="lincoln"]{--scene-image:url("lincoln-capitol.svg")}
+.adventure-scene[data-place="vancouver"]{--scene-image:url("vancouver-sunset.svg")}
+.scene-landscape{position:absolute;inset:0;background:var(--scene-image) center/cover no-repeat;transition:transform .8s ease}
+.scene-ground{position:absolute;inset:64% -10% -14%;background:linear-gradient(180deg,#f9dfaa88,#eacb9be8 65%,#d1a67d);border-top:3px solid #fff9e977;transform:perspective(500px) rotateX(10deg)}
+.scene-place{position:absolute;left:20px;top:20px;padding:9px 11px;background:#fff9e9;border:2px solid #172333;box-shadow:3px 3px 0 #172333;font-size:10px;font-weight:900;letter-spacing:.12em;pointer-events:none}
+.scene-hotspots{position:absolute;inset:0;pointer-events:none}
+.scene-hotspot{position:absolute;left:var(--x);top:var(--y);z-index:3;display:grid;justify-items:center;gap:4px;transform:translate(-50%,-100%);border:0;background:transparent;color:#172333;cursor:pointer;pointer-events:auto}
+.scene-hotspot-icon{display:grid;place-items:center;width:52px;height:52px;border:3px solid #172333;border-radius:50%;background:#fff7d9;box-shadow:3px 4px 0 #172333;font-size:25px;transition:transform .2s,background .2s}
+.scene-hotspot-label{max-width:130px;padding:5px 7px;border:2px solid #172333;background:#fff9e9;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:2px 2px 0 #172333}
+.scene-hotspot:hover .scene-hotspot-icon,.scene-hotspot:focus-visible .scene-hotspot-icon{transform:translateY(-5px);background:#ffd878}
+.scene-hotspot.is-discovered .scene-hotspot-icon{background:#b4dbb8}
+.scene-hotspot.is-active .scene-hotspot-icon{box-shadow:0 0 0 5px #fff9e999,3px 4px 0 #172333;animation:object-bounce .5s ease-in-out 2}
+.scene-decor{position:absolute;inset:0;pointer-events:none}
+.scene-decor.is-celebrating:after{content:var(--effect);position:absolute;left:5%;right:5%;top:30%;color:#fff8df;text-align:center;font-size:30px;letter-spacing:.5em;text-shadow:2px 2px #a8204c;animation:scene-sparkle 1.2s ease-out both}
+.bird{position:absolute;left:var(--bird-x,18%);top:var(--bird-y,88%);z-index:4;width:clamp(90px,11vw,140px);transform:translate(-50%,-100%);transition:left .55s ease,top .55s ease;filter:drop-shadow(3px 5px 2px #17233355);pointer-events:none}
+.bird img{width:100%;display:block}
+.bird.is-walking img{animation:bird-walk .22s ease-in-out infinite alternate}
+.bird.is-interacting img{animation:bird-cheer .5s ease-in-out 2}
+@keyframes bird-walk{to{transform:translateY(-8px) rotate(5deg)}}
+@keyframes bird-cheer{50%{transform:translateY(-18px) rotate(-8deg) scale(1.05)}}
+@keyframes object-bounce{50%{transform:translateY(-10px) rotate(12deg) scale(1.1)}}
+@keyframes scene-sparkle{from{opacity:0;transform:translateY(25px) scale(.8)}30%{opacity:1}to{opacity:0;transform:translateY(-35px) scale(1.15)}}
+.adventure-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(25px,3vw,42px);min-width:0}
+.adventure-kicker,.moment-label,.full-story-label{font-size:10px;font-weight:800;letter-spacing:.13em;color:#a8204c}
+.adventure-copy h2{margin:12px 0 25px;font-family:Georgia,serif;font-size:clamp(2.8rem,4vw,4.5rem);line-height:1;letter-spacing:-.06em}
+.adventure-story{min-height:155px}
+.moment-title{margin:10px 0 12px;font-family:Georgia,serif;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.15}
+.moment-text{font-size:16px;line-height:1.6;color:#29353b}
+.adventure-steps{margin:18px 0 0;padding:8px 10px;background:#f4dfb6;font-size:11px;font-weight:800;color:#593a36}
+.adventure-hint{margin:18px 0 12px;color:#625052;font-size:12px;line-height:1.5}
+.game-controls,.adventure-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.game-controls button,.adventure-actions button{min-height:44px;padding:10px 13px;border:2px solid #172333;background:#fff9e9;color:#172333;font-size:12px;font-weight:800;cursor:pointer}
+.game-controls button:hover,.adventure-previous:not(:disabled):hover{background:#f4dfb6}
+.game-controls .interact-nearby{flex:1}
+.adventure-actions{margin-top:22px}
+.adventure-previous:disabled{opacity:.4;cursor:not-allowed}
+.adventure-actions .adventure-next{margin-left:auto;background:#172333;color:#fff9e9}
+.adventure-next:hover{background:#a8204c}
+.full-story-label{max-width:1200px;margin:0 auto 16px}
+.full-story-label span{margin-left:8px}
+@media(max-width:760px){.adventure{margin-bottom:45px}.adventure-top{font-size:8px;padding:13px}.adventure-layout{grid-template-columns:1fr}.adventure-scene{min-height:410px;border-right:0;border-bottom:3px solid #172333}.adventure-copy{padding:25px 22px}.adventure-copy h2{margin-bottom:18px}.adventure-story{min-height:0}.bird{width:100px}.scene-hotspot-icon{width:46px;height:46px;font-size:22px}.scene-hotspot-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.bird,.scene-landscape{transition:none}.bird.is-walking img,.bird.is-interacting img,.scene-hotspot.is-active .scene-hotspot-icon,.scene-decor.is-celebrating:after{animation:none}.scene-decor.is-celebrating:after{display:none}}

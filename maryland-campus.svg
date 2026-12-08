@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">University of Maryland campus</title>
+  <desc id="description">An illustrated red-brick campus building, trees and a red M-shaped flower bed on a green hill.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#75b9d8"/><stop offset="1" stop-color="#e2ece4"/></linearGradient>
+    <pattern id="brick" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H48M0 12H48M24 0V12M0 12V24M48 12V24" fill="none" stroke="#743b3b" opacity=".5" stroke-width="2"/></pattern>
+    <pattern id="flowers" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="4" fill="#d43243"/><circle cx="13" cy="12" r="5" fill="#9e2338"/><circle cx="15" cy="3" r="3" fill="#f35f5a"/></pattern>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#284350" opacity=".22"/></pattern>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <rect width="1200" height="400" fill="url(#dots)"/>
+  <path d="M0 112C93 78 164 112 238 93S387 67 478 99M738 118C818 91 875 114 946 91S1106 69 1200 95" fill="none" stroke="#fff9e8" stroke-width="21" opacity=".7" stroke-linecap="round"/>
+  <g stroke="#203041" stroke-linejoin="round">
+    <path d="M130 391V257L220 199H844L956 257V391Z" fill="#a9544b" stroke-width="6"/>
+    <path d="M130 391V257L220 199H844L956 257V391Z" fill="url(#brick)" stroke="none"/>
+    <path d="M105 259L208 188H849L982 259H945L833 211H222L147 259Z" fill="#d9c9ad" stroke-width="6"/>
+    <path d="M346 391V265H748V391Z" fill="#9d4b46" stroke-width="4"/>
+    <path d="M327 267L547 190 770 267Z" fill="#eee7d6" stroke-width="6"/>
+    <path d="M350 266H746V286H350Z" fill="#f7eedc" stroke-width="5"/>
+    <path d="M375 286H399V391H375ZM446 286H470V391H446ZM624 286H648V391H624ZM695 286H719V391H695Z" fill="#f8f2e3" stroke-width="4"/>
+    <path d="M493 391V311H602V391Z" fill="#324c56" stroke-width="5"/>
+    <path d="M546 311V391M493 340H602" fill="none" stroke="#e5deca" stroke-width="4"/>
+    <path d="M170 286H204V342H170ZM232 286H266V342H232ZM790 286H824V342H790ZM853 286H887V342H853Z" fill="#7997a0" stroke-width="4"/>
+    <path d="M187 286V342M249 286V342M807 286V342M870 286V342M170 313H204M232 313H266M790 313H824M853 313H887" fill="none" stroke="#ede2ce" stroke-width="3"/>
+    <path d="M0 473Q200 394 409 416T799 405T1200 448V700H0Z" fill="#7ba758" stroke-width="6"/>
+    <path d="M0 540Q219 476 463 483T930 474T1200 497V700H0Z" fill="#5f914b" stroke-width="4"/>
+    <path d="M244 571L385 441H485L600 516 714 441H810L957 571H792L752 521 657 577H541L449 521 408 571Z" fill="#f4ead5" stroke-width="6"/>
+    <path d="M270 560L392 451H479L600 531 720 451H804L931 560H802L754 506 652 565H547L447 506 399 560Z" fill="#b42c3c" stroke-width="4"/>
+    <path d="M270 560L392 451H479L600 531 720 451H804L931 560H802L754 506 652 565H547L447 506 399 560Z" fill="url(#flowers)" stroke="none"/>
+  </g>
+  <g stroke="#203041" stroke-width="5" stroke-linejoin="round">
+    <path d="M73 407L81 260H99L107 407ZM1042 410L1053 247H1072L1081 410Z" fill="#775447"/>
+    <path d="M0 216Q17 171 55 179Q80 136 120 161Q158 141 180 176Q219 176 225 214Q219 246 189 252Q176 284 140 271Q117 294 90 276Q63 291 45 271Q12 281 0 260Z" fill="#356b50"/>
+    <path d="M951 213Q965 170 1002 177Q1024 135 1064 158Q1100 140 1122 175Q1161 174 1169 210Q1192 208 1200 222V270Q1174 284 1155 269Q1136 289 1111 275Q1086 295 1062 277Q1034 291 1013 270Q976 280 960 253Q940 244 951 213Z" fill="#3c7854"/>
+  </g>
+  <g fill="#a6c76a" opacity=".7"><circle cx="52" cy="198" r="6"/><circle cx="121" cy="184" r="7"/><circle cx="177" cy="217" r="5"/><circle cx="1010" cy="202" r="7"/><circle cx="1080" cy="182" r="6"/><circle cx="1141" cy="221" r="7"/></g>
+  <g fill="none" stroke="#fff9e8" stroke-width="3" opacity=".7"><path d="M26 27L230 76M18 45L179 87M1174 24L979 73M1183 42L1026 84"/></g>
+</svg>

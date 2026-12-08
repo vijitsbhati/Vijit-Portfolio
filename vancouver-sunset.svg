@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Vancouver at sunset</title>
+  <desc id="description">An illustration of Vancouver's skyline and waterfront at sunset, with a domed landmark and mountains.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#63546f"/><stop offset=".46" stop-color="#d47c83"/><stop offset=".78" stop-color="#f8b48c"/><stop offset="1" stop-color="#f7cf9f"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#d5868d"/><stop offset="1" stop-color="#625d79"/></linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#303345" opacity=".3"/></pattern>
+    <pattern id="windows" width="19" height="23" patternUnits="userSpaceOnUse"><path d="M4 5H8V11H4ZM12 5H16V11H12Z" fill="#ffdb9c" opacity=".8"/></pattern>
+    <clipPath id="dome"><circle cx="888" cy="410" r="89"/></clipPath>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <rect width="1200" height="420" fill="url(#dots)" opacity=".6"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-50 115Q119 70 284 111T614 93T920 111T1250 77" stroke="#f7a3a0" stroke-width="26" opacity=".65"/>
+    <path d="M-40 171Q111 151 265 172T571 161M674 174Q891 136 1230 161" stroke="#ffd0b4" stroke-width="14" opacity=".6"/>
+    <path d="M-30 215Q126 192 286 214T607 204T920 218T1230 191" stroke="#f7c0a1" stroke-width="8" opacity=".5"/>
+  </g>
+  <path d="M0 347L124 297 186 312 275 274 367 309 433 282 528 310 628 282 737 309 832 275 907 302 1012 268 1109 301 1200 278V445H0Z" fill="#4a5368" stroke="#283849" stroke-width="5"/>
+  <path d="M0 405H30V336H69V403H84V315H128V405H144V352H180V413H195V325H235V408H250V343H293V413H309V320H352V412H371V353H411V416H428V320H473V407H491V346H536V414H552V323H596V412H612V349H652V420H667V324H713V412H729V352H769V414H783V326H825V415H844V349H886V415H904V321H945V414H961V350H1002V415H1019V326H1064V412H1081V348H1122V415H1139V321H1181V411H1200V470H0Z" fill="#3c526a" stroke="#273849" stroke-width="4"/>
+  <path d="M0 405H30V336H69V403H84V315H128V405H144V352H180V413H195V325H235V408H250V343H293V413H309V320H352V412H371V353H411V416H428V320H473V407H491V346H536V414H552V323H596V412H612V349H652V420H667V324H713V412H729V352H769V414H783V326H825V415H844V349H886V415H904V321H945V414H961V350H1002V415H1019V326H1064V412H1081V348H1122V415H1139V321H1181V411H1200V470H0Z" fill="url(#windows)"/>
+  <path d="M0 451Q168 420 340 446T709 441T1200 440V700H0Z" fill="url(#water)" stroke="#283849" stroke-width="5"/>
+  <g stroke="#273849" stroke-linejoin="round">
+    <path d="M360 420L396 383H643L680 420 659 457H379Z" fill="#6e9ba8" stroke-width="5"/>
+    <path d="M394 383L373 352M430 383L421 346M471 383L467 344M515 383V340M556 383L562 344M597 383L608 346M634 383L656 352" fill="none" stroke="#f6eee0" stroke-width="5"/>
+    <path d="M367 422H672" stroke="#273849" stroke-width="5"/>
+    <path d="M760 501L786 461H989L1040 503V548H760Z" fill="#e1cfbb" stroke-width="5"/>
+    <circle cx="888" cy="410" r="89" fill="#a9c5cd" stroke-width="6"/>
+    <g clip-path="url(#dome)" fill="none" stroke="#536c7d" stroke-width="3">
+      <path d="M799 353L977 467M799 390L957 493M799 430L935 503M814 327L977 430M841 316L977 391M871 316L977 354"/>
+      <path d="M977 353L799 467M977 390L819 493M977 430L841 503M962 327L799 430M935 316L799 391M905 316L799 354"/>
+      <path d="M799 410H977M809 371H967M809 449H967"/>
+    </g>
+    <path d="M770 501Q886 525 1017 501" fill="none" stroke="#f7eddb" stroke-width="5"/>
+    <path d="M0 573Q190 523 307 563T560 595T771 561Q947 521 1200 554V700H0Z" fill="#354a48" stroke-width="5"/>
+    <path d="M0 629Q195 582 337 619T633 636T904 597T1200 616V700H0Z" fill="#263e3d" stroke-width="4"/>
+  </g>
+  <g fill="none" stroke="#f9d4b8" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M50 497H224M327 509H452M552 528H691M87 535H186M640 487H711"/></g>
+  <g fill="#273849"><path d="M187 492H220L214 500H193Z"/><path d="M560 482H584L579 489H565Z"/><path d="M685 519H715L710 526H691Z"/></g>
+  <g fill="#efb6a0"><circle cx="138" cy="590" r="4"/><circle cx="277" cy="601" r="4"/><circle cx="773" cy="590" r="4"/><circle cx="1061" cy="583" r="4"/></g>
+</svg>

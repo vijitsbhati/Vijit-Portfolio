@@ -4,7 +4,8 @@
   "description": "Vijit Bhati's Portfolio Website",
   "main": "index.html",
   "scripts": {
-    "test": "echo \"No tests specified\""
+    "test": "echo \"No tests specified\"",
+    "build:journey-3d": "esbuild journey-3d/entries/*.js --bundle --minify --format=iife --loader:.glb=dataurl --outdir=journey-3d/bundles"
   },
   "repository": {
     "type": "git",
@@ -19,6 +20,10 @@
   "homepage": "https://github.com/vijitsbhati/Vijit-Portfolio#readme",
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0"
+    "@vercel/speed-insights": "^2.0.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
   }
 }
