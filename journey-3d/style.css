@@ -105,9 +105,15 @@ h1 span { color: var(--pink-text); }
 .touch-controls button:disabled,.destinations button:disabled { opacity: .5; cursor: not-allowed; }
 .touch-controls #interact { flex: 1; background: var(--pink); border-color: var(--pink); color: #fff; }
 .touch-controls #interact:hover:not(:disabled) { background: var(--pink-hover); border-color: var(--pink-hover); }
+.progress { margin-top: 16px; color: var(--pink-text); font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.next-stop { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 9px 16px; border-radius: 4px; background: var(--pink); color: #fff; font-weight: 700; letter-spacing: .05em; text-decoration: none; text-transform: uppercase; }
+.next-stop:hover { background: var(--pink-hover); }
+.next-stop[hidden] { display: none; }
+.destinations button[data-done] { border-color: #2ecc8a; }
+.destinations button[data-done]::before { content: '✓'; margin-right: 8px; color: #2ecc8a; }
 .destinations { padding-top: 16px; border-top: 1px solid var(--border); }
-.destinations button { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; }
-.destinations button svg { width: 18px; height: 18px; flex: none; margin-left: 12px; }
+.destinations button { display: flex; align-items: center; justify-content: flex-start; width: 100%; text-align: left; }
+.destinations button svg { width: 18px; height: 18px; flex: none; margin-left: auto; padding-left: 12px; box-sizing: content-box; }
 button:focus-visible,a:focus-visible,#viewport:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .prototype-note { margin-top: 22px; }
 @media (max-width:800px) {

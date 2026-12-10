@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { atmospheres, createSky, applyTextures, createParticles } from './look.js';
+
+const order = ['thapar', 'tokyo', 'maryland', 'lincoln', 'vancouver'];
 const places = {
   thapar: {
     name: 'Thapar', location: 'PATIALA · INDIA', intro: 'Meet a little bird at the start of my journey.',
@@ -89,10 +93,12 @@ export function startGame(model, placeId) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   viewport.prepend(renderer.domElement);
 
+  const look = atmospheres[placeId];
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xfff5dc, 0x7d927e, 1.6));
-  const sun = new THREE.DirectionalLight(0xffe6c6, 2.2);
-  sun.position.set(-5, 12, 8);
+  scene.background = createSky(look);
+  scene.add(new THREE.HemisphereLight(look.hemi[0], look.hemi[1], look.hemi[2]));
+  const sun = new THREE.DirectionalLight(look.sun[0], look.sun[1]);
+  sun.position.set(...look.sunPos);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -12;
@@ -103,13 +109,13 @@ export function startGame(model, placeId) {
   sun.shadow.camera.far = 35;
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xd0e7f2, 0.5);
+  const fill = new THREE.DirectionalLight(look.fill, 0.5);
   fill.position.set(6, 5, -6);
   scene.add(fill);
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(12, 12, 17);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+  camera.position.set(12, 11 + look.target, 17);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 1, 0);
+  controls.target.set(0, look.target, 0);
   controls.enablePan = false;
   controls.minDistance = 11;
   controls.maxDistance = 30;
@@ -117,8 +123,13 @@ export function startGame(model, placeId) {
   controls.minPolarAngle = 0.35;
   controls.update();
 
-  const gltf = await new GLTFLoader().loadAsync(model);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const gltf = await loader.loadAsync(model);
   scene.add(gltf.scene);
+  gltf.scene.updateMatrixWorld(true);
+  const waterTextures = applyTextures(gltf.scene, renderer);
+  const particles = createParticles(look.particles);
+  if (particles) scene.add(particles);
   gltf.scene.traverse((object) => {
     if (object.isMesh) {
       object.castShadow = true;
@@ -136,6 +147,32 @@ export function startGame(model, placeId) {
     if (!object) throw new Error(`The Blender scene is missing ${item.name}.`);
     return { ...item, object };
   });
+  const visited = new Set();
+  const markers = targets.map((target, index) => {
+    const box = new THREE.Box3().setFromObject(target.object);
+    const marker = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1),
+      new THREE.MeshStandardMaterial({ color: 0xff2a85, emissive: 0xff2a85, emissiveIntensity: 0.9, roughness: 0.35 })
+    );
+    marker.scale.set(0.14, 0.24, 0.14);
+    marker.userData.baseY = box.max.y + 0.4 - target.object.position.y;
+    marker.position.y = marker.userData.baseY;
+    marker.userData.phase = index * 1.3;
+    target.object.add(marker);
+    return marker;
+  });
+  const progress = document.querySelector('#progress');
+  const nextStop = document.querySelector('#next-stop');
+  const updateProgress = () => {
+    progress.textContent = `Discovered ${visited.size} of ${targets.length}`;
+    if (visited.size === targets.length) {
+      const next = order[order.indexOf(placeId) + 1];
+      nextStop.href = next ? `?place=${next}` : 'index.html';
+      nextStop.textContent = next ? `Next stop: ${places[next].name} →` : 'Back to the map →';
+      nextStop.hidden = false;
+    }
+  };
+  updateProgress();
   let destination = null;
   let arrival = null;
   let celebrationUntil = 0;
@@ -155,6 +192,12 @@ export function startGame(model, placeId) {
   resize();
 
   const showObject = (target) => {
+    visited.add(target.name);
+    const index = targets.indexOf(target);
+    markers[index].material.color.set(0x2ecc8a);
+    markers[index].material.emissive.set(0x2ecc8a);
+    document.querySelector(`[data-object="${target.name}"]`).dataset.done = 'true';
+    updateProgress();
     document.querySelector('#story-title').textContent = target.title;
     message.textContent = target.text;
     const storyLink = document.querySelector('#story-link');
@@ -263,6 +306,17 @@ export function startGame(model, placeId) {
       }
     }
     const celebrating = clock.elapsedTime < celebrationUntil;
+    if (!reducedMotion.matches) {
+      markers.forEach((marker) => {
+        marker.position.y = marker.userData.baseY + Math.sin(clock.elapsedTime * 2 + marker.userData.phase) * 0.08;
+        marker.rotation.y += delta * 1.2;
+      });
+      waterTextures.forEach((texture) => {
+        texture.offset.x += delta * 0.02;
+        texture.offset.y += delta * 0.01;
+      });
+      if (particles) particles.userData.update(delta, clock.elapsedTime);
+    }
     if (!reducedMotion.matches) {
       bird.position.y = moving || celebrating ? Math.abs(Math.sin(clock.elapsedTime * 10)) * 0.1 : 0;
       leftWing.rotation.z = moving || celebrating ? Math.sin(clock.elapsedTime * 10) * 0.24 : 0;
