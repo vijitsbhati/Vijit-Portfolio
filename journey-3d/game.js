@@ -7,7 +7,7 @@ import { atmospheres, createSky, applyTextures, createParticles } from './look.j
 const order = ['thapar', 'tokyo', 'maryland', 'lincoln', 'vancouver'];
 const places = {
   thapar: {
-    name: 'Thapar', location: 'PATIALA · INDIA', intro: 'Meet a little bird at the start of my journey.',
+    name: 'Patiala', location: 'THAPAR UNIVERSITY · INDIA', intro: 'Meet a little bird at the start of my journey.',
     objects: [
       { name: 'CampusNotes', button: 'Visit the notebook', title: 'The campus notebook', text: 'I studied computer science at Thapar University, earning a Bachelor of Engineering.' },
       { name: 'GardenFlowers', button: 'Visit the flowers', title: 'The campus garden', text: 'The bird found some flowers on the way across campus.' }
