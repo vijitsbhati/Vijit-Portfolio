@@ -318,69 +318,73 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:65px va
 .footer-bot{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
 .footer-copy{font-size:.85rem;font-weight:600;color:var(--text-muted);font-family:var(--fm);}
 
-/* INDEX PAGE BROWSER MOCKUP */
-.browser-mockup-wrapper {
+/* DATA CAFE PIPELINE PANEL */
+.dc-panel {
   position: absolute;
-  right: -5%;
-  top: 15%;
-  width: 60%;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  right: 3.5%;
+  top: 50%;
+  width: 46%;
+  max-width: 640px;
+  transform: translateY(-50%);
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.04) inset;
+  color: #fff;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1) inset;
-  transform: none;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform .5s cubic-bezier(.25,.46,.45,.94), box-shadow .5s, border-color .5s;
   z-index: 1;
 }
-
-.featured:hover .browser-mockup-wrapper {
-  transform: translateY(-2px);
+.featured:hover .dc-panel,
+.featured:focus-visible .dc-panel {
+  transform: translateY(calc(-50% - 4px));
+  border-color: rgba(255,94,159,.45);
+  box-shadow: 0 36px 70px rgba(0,0,0,.55), 0 0 40px rgba(255,42,133,.18);
 }
+.dc-panel-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.dc-ea { width: 44px; height: 44px; flex-shrink: 0; display: block; }
+.dc-panel-title { font-family: var(--fd); font-weight: 700; font-size: 1.35rem; line-height: 1.1; }
+.dc-flow-mini { position: relative; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 28px 14px 30px; margin: 0; }
+.dc-flow-mini::before { content: ''; position: absolute; top: 54px; left: 10%; right: 10%; height: 2px; background: rgba(255,255,255,.16); border-radius: 2px; }
+.dc-packet { position: absolute; top: 49px; left: 10%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #ff5e9f; box-shadow: 0 0 14px 4px rgba(255,42,133,.7); opacity: 0; pointer-events: none; }
+.dc-step { position: relative; text-align: center; padding: 0 4px; }
+.dc-step-ico { width: 52px; height: 52px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 12px; background: #1d1a33; border: 1px solid rgba(255,255,255,.14); color: #ff8fbd; transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
+.dc-step-ico svg { width: 22px; height: 22px; }
+.dc-step-t { font-family: var(--fd); font-weight: 400; font-size: .95rem; line-height: 1.2; }
+.dc-step-d { margin-top: 3px; font-size: .74rem; line-height: 1.35; color: rgba(255,255,255,.62); font-weight: 400; }
 
-.browser-header {
-  background: #f8f9fa;
-  border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+@keyframes dcTravel { 0% { left: 10%; opacity: 0; } 4% { opacity: 1; } 70% { left: 90%; opacity: 1; } 76%, 100% { left: 90%; opacity: 0; } }
+@keyframes dcLight {
+  0%, 100% { background: #1d1a33; color: #ff8fbd; border-color: rgba(255,255,255,.14); box-shadow: none; }
+  4%, 18% { background: var(--pink-ink, #D6136A); color: #fff; border-color: #ff8fbd; box-shadow: 0 0 22px rgba(255,42,133,.6); }
+  36% { background: #1d1a33; color: #ff8fbd; border-color: rgba(255,255,255,.14); box-shadow: none; }
 }
-
-.browser-dots {
-  display: flex;
-  gap: 6px;
+.featured:hover .dc-packet,
+.featured:focus-visible .dc-packet { animation: dcTravel 2.8s linear infinite; }
+.featured:hover .dc-step-ico,
+.featured:focus-visible .dc-step-ico { animation: dcLight 2.8s ease-in-out infinite; }
+.featured:hover .dc-step:nth-child(2) .dc-step-ico,
+.featured:focus-visible .dc-step:nth-child(2) .dc-step-ico { animation-delay: 0s; }
+.featured:hover .dc-step:nth-child(3) .dc-step-ico,
+.featured:focus-visible .dc-step:nth-child(3) .dc-step-ico { animation-delay: .49s; }
+.featured:hover .dc-step:nth-child(4) .dc-step-ico,
+.featured:focus-visible .dc-step:nth-child(4) .dc-step-ico { animation-delay: .98s; }
+.featured:hover .dc-step:nth-child(5) .dc-step-ico,
+.featured:focus-visible .dc-step:nth-child(5) .dc-step-ico { animation-delay: 1.47s; }
+.featured:hover .dc-step:nth-child(6) .dc-step-ico,
+.featured:focus-visible .dc-step:nth-child(6) .dc-step-ico { animation-delay: 1.96s; }
+@media (hover: none) {
+  .dc-packet { animation: dcTravel 2.8s linear infinite; }
+  .dc-step-ico { animation: dcLight 2.8s ease-in-out infinite; }
+  .dc-step:nth-child(3) .dc-step-ico { animation-delay: .49s; }
+  .dc-step:nth-child(4) .dc-step-ico { animation-delay: .98s; }
+  .dc-step:nth-child(5) .dc-step-ico { animation-delay: 1.47s; }
+  .dc-step:nth-child(6) .dc-step-ico { animation-delay: 1.96s; }
 }
-
-.browser-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-.browser-dots .close { background: #ff5f56; }
-.browser-dots .min { background: #ffbd2e; }
-.browser-dots .max { background: #27c93f; }
-
-.browser-url {
-  flex: 1;
-  background: #ffffff;
-  margin: 0 14px;
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-family: var(--fm);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  text-align: center;
-  border: 1px solid var(--border);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.browser-content img {
-  width: 100%;
-  height: auto;
-  display: block;
+@media (prefers-reduced-motion: reduce) {
+  .dc-packet { display: none; }
+  .dc-step-ico, .featured:hover .dc-step-ico, .featured:focus-visible .dc-step-ico { animation: none !important; }
+  .featured:hover .dc-panel, .featured:focus-visible .dc-panel { transform: translateY(-50%); }
 }
 
 /* Update the featured body to sit on the left */
@@ -395,23 +399,25 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:65px va
   justify-content: center;
 }
 
-@media(max-width:900px){
-  .browser-mockup-wrapper {
-    display: none;
-  }
-  .featured {
-    background: url('img/dc-banner.webp') center/cover;
-  }
-  .feat-vig {
-    background: linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.1) 60%,transparent 100%);
-  }
-  .featured .proj-acts {
-    opacity: 1;
-  }
-  .featured:hover .browser-mockup-wrapper { transform: none; }
-  .feat-body-split { width: 100%; padding: 30px; }
-  .featured { height: auto; display: flex; flex-direction: column; }
+@media(max-width:1100px){
+  .dc-step-d { display: none; }
+  .dc-step-ico { width: 44px; height: 44px; }
+  .dc-flow-mini::before { top: 50px; }
+  .dc-packet { top: 45px; }
 }
+@media(max-width:900px){
+  .featured { height: auto; display: flex; flex-direction: column; }
+  .feat-vig { background: linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.1) 60%,transparent 100%); }
+  .featured .proj-acts { opacity: 1; }
+  .feat-body-split { width: 100%; padding: 30px 30px 10px; }
+  .dc-panel { position: relative; right: auto; top: auto; width: auto; max-width: none; margin: 10px 30px 30px; transform: none; }
+  .featured:hover .dc-panel, .featured:focus-visible .dc-panel { transform: none; }
+  .dc-flow-mini { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; }
+  .dc-flow-mini::before, .dc-packet { display: none; }
+  .dc-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; text-align: left; align-items: center; padding: 0; }
+  .dc-step-ico { margin: 0; grid-row: span 2; }
+  .dc-step-d { display: block; grid-column: 2; }
+  }
 
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease;}
@@ -461,9 +467,6 @@ html[data-theme="dark"] .weather-btn.active{background:var(--pink);color:var(--w
 html[data-theme="dark"] .featured{box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid var(--border);}
 html[data-theme="dark"] .proj-card{border:1px solid var(--border);}
 html[data-theme="dark"] .proj-card:hover{box-shadow:0 22px 45px rgba(0,0,0,.5);}
-html[data-theme="dark"] .browser-mockup-wrapper{background:#1b1b23;border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06) inset;}
-html[data-theme="dark"] .browser-header{background:#23232d;border-bottom-color:rgba(255,255,255,.08);}
-html[data-theme="dark"] .browser-url{background:#15151c;color:var(--text-muted);border-color:rgba(255,255,255,.1);}
 
 /* Mantras & testimonials */
 html[data-theme="dark"] .mantra-card,
@@ -546,19 +549,19 @@ html[data-theme="dark"] .about-badge{box-shadow:0 10px 25px rgba(0,0,0,.45);}
       </div>
     </div>
 
-    <div class="browser-mockup-wrapper">
-      <div class="browser-header">
-        <div class="browser-dots">
-          <span class="close"></span>
-          <span class="min"></span>
-          <span class="max"></span>
-        </div>
-        <div class="browser-url">Data Cafe Onboarding Kit</div>
-        <div style="width: 42px;"></div>
+    <div class="dc-panel">
+      <div class="dc-panel-head">
+        <img class="dc-ea" src="img/ea-medallion.png" alt="Electronic Arts" width="44" height="44" decoding="async" />
+        <div class="dc-panel-title">Data Cafe</div>
       </div>
-      <div class="browser-content">
-        <img src="img/dc-banner.webp" alt="EA Data Cafe banner" width="1875" height="625" loading="lazy" decoding="async" />
-      </div>
+      <ol class="dc-flow-mini" aria-label="Enrollment pipeline">
+        <li class="dc-packet" aria-hidden="true"></li>
+        <li class="dc-step"><div class="dc-step-ico"><i data-lucide="layout-template"></i></div><div class="dc-step-t">Onboarding Site</div><div class="dc-step-d">Built in Figma Make</div></li>
+        <li class="dc-step"><div class="dc-step-ico"><i data-lucide="clipboard-list"></i></div><div class="dc-step-t">Enrollment Form</div><div class="dc-step-d">One form for every need</div></li>
+        <li class="dc-step"><div class="dc-step-ico"><i data-lucide="workflow"></i></div><div class="dc-step-t">n8n Webhook</div><div class="dc-step-d">Parses and routes</div></li>
+        <li class="dc-step"><div class="dc-step-ico"><i data-lucide="ticket"></i></div><div class="dc-step-t">Jira Ticket</div><div class="dc-step-d">Auto-created, tracked</div></li>
+        <li class="dc-step"><div class="dc-step-ico"><i data-lucide="message-square"></i></div><div class="dc-step-t">Slack Alert</div><div class="dc-step-d">Team notified instantly</div></li>
+      </ol>
     </div>
   </a>
 
