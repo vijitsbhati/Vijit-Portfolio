@@ -1,14 +1,16 @@
 import * as THREE from 'three';
-import land from './land-dots.json';
-import birdSvg from '../journey-bird.svg';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import globeModel from './globe.glb';
 
 const DEG = Math.PI / 180;
+// Positions come from the Pin_n objects in globe.glb, which create_globe.py places at these coordinates.
 const stops = [
-  { id: 'thapar', name: 'Patiala', lat: 30.36, lon: 76.36 },
-  { id: 'tokyo', name: 'Tokyo', lat: 35.68, lon: 139.69 },
-  { id: 'maryland', name: 'Maryland', lat: 38.99, lon: -76.94 },
-  { id: 'lincoln', name: 'Lincoln', lat: 40.81, lon: -96.7 },
-  { id: 'vancouver', name: 'Vancouver', lat: 49.28, lon: -123.12 }
+  { id: 'thapar', name: 'Patiala' },
+  { id: 'tokyo', name: 'Tokyo' },
+  { id: 'maryland', name: 'Maryland' },
+  { id: 'lincoln', name: 'Lincoln' },
+  { id: 'vancouver', name: 'Vancouver' }
 ];
 
 // Colours follow the portfolio: charcoal and pink in dark mode, white and deep pink in light mode.
@@ -23,12 +25,6 @@ const palettes = {
     grid: '#1a1a1a', gridOpacity: 0.08, glow: '#ff5e9f', glowStrength: 0.13,
     route: '#d6136a', guide: '#1a1a1a', guideOpacity: 0.22, pin: '#d6136a', pinOff: '#b6bacb'
   }
-};
-
-const toVec = (lat, lon, radius = 1) => {
-  const phi = lat * DEG;
-  const lambda = lon * DEG;
-  return new THREE.Vector3(Math.cos(phi) * Math.sin(lambda), Math.sin(phi), Math.cos(phi) * Math.cos(lambda)).multiplyScalar(radius);
 };
 
 // Along the great circle between two points, lifted off the surface in the middle.
@@ -58,7 +54,7 @@ const labelOffsets = [
   'translate(calc(-100% - 14px), -30%)'
 ];
 
-export function startGlobe() {
+export async function startGlobe() {
   const frame = document.querySelector('#globe');
   const status = document.querySelector('#globe-status');
   const toggle = document.querySelector('#globe-toggle');
@@ -67,66 +63,76 @@ export function startGlobe() {
   const pills = [...document.querySelectorAll('.globe-pin')];
   const cards = [...document.querySelectorAll('.map-place')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fail = () => {
+    status.textContent = 'The globe could not load in this browser. Choose a stop below to keep exploring.';
+    status.hidden = false;
+  };
 
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch (error) {
-    status.textContent = 'The globe could not load in this browser. Choose a stop below to keep exploring.';
-    status.hidden = false;
+    fail();
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   frame.prepend(renderer.domElement);
+
+  let gltf;
+  try {
+    gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(globeModel);
+  } catch (error) {
+    console.error('Unable to load the globe model:', error);
+    fail();
+    return;
+  }
+  const part = (name) => {
+    const object = gltf.scene.getObjectByName(name);
+    if (!object) throw new Error(`globe.glb is missing ${name}`);
+    return object;
+  };
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   const distance = 4;
   camera.position.set(0, 0, distance);
 
+  // Light for the bird; the globe itself is shaded by the materials below
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b6b88, 1.0));
+  const key = new THREE.DirectionalLight(0xffffff, 1.5);
+  key.position.set(-2.5, 3, 5);
+  scene.add(key);
+
   const globe = new THREE.Group();
+  globe.add(gltf.scene);
   scene.add(globe);
 
   // Body, with a soft rim of pink toward the edge
   const bodyUniforms = { uBase: { value: new THREE.Color() }, uLight: { value: new THREE.Color() }, uRim: { value: new THREE.Color() } };
-  const body = new THREE.Mesh(
-    new THREE.SphereGeometry(0.992, 64, 48),
-    new THREE.ShaderMaterial({
-      uniforms: bodyUniforms,
-      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
-      fragmentShader: 'uniform vec3 uBase; uniform vec3 uLight; uniform vec3 uRim; varying vec3 vN; varying vec3 vV; void main(){ float nd = clamp(dot(vN,vV),0.,1.); float lit = clamp(dot(vN,normalize(vec3(-.45,.6,.75))),0.,1.); vec3 c = mix(uBase,uLight,lit*.55); c = mix(c,uRim,pow(1.-nd,3.)*.16); gl_FragColor = vec4(c,1.); }'
-    })
-  );
-  globe.add(body);
+  part('Globe_Body').material = new THREE.ShaderMaterial({
+    uniforms: bodyUniforms,
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+    fragmentShader: 'uniform vec3 uBase; uniform vec3 uLight; uniform vec3 uRim; varying vec3 vN; varying vec3 vV; void main(){ float nd = clamp(dot(vN,vV),0.,1.); float lit = clamp(dot(vN,normalize(vec3(-.45,.6,.75))),0.,1.); vec3 c = mix(uBase,uLight,lit*.55); c = mix(c,uRim,pow(1.-nd,3.)*.16); gl_FragColor = vec4(c,1.); }'
+  });
 
-  // Land as dots, faded toward the horizon
-  const positions = new Float32Array(land.length / 2 * 3);
-  for (let i = 0; i < land.length; i += 2) {
-    toVec(land[i], land[i + 1], 1).toArray(positions, i / 2 * 3);
-  }
-  const dotGeometry = new THREE.BufferGeometry();
-  dotGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const dotUniforms = { uColor: { value: new THREE.Color() }, uAlpha: { value: 0.6 }, uSize: { value: 3 } };
-  const dots = new THREE.Points(dotGeometry, new THREE.ShaderMaterial({
+  // Land dots, faded toward the horizon
+  const dotUniforms = { uColor: { value: new THREE.Color() }, uAlpha: { value: 0.6 } };
+  const dots = part('Land_Dots');
+  dots.material = new THREE.ShaderMaterial({
     uniforms: dotUniforms,
     transparent: true,
     depthWrite: false,
-    vertexShader: 'uniform float uSize; varying float vFace; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vec3 n = normalize(normalMatrix*position); vFace = dot(n,normalize(-mv.xyz)); gl_PointSize = uSize; gl_Position = projectionMatrix*mv; }',
-    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying float vFace; void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor = vec4(uColor, uAlpha*smoothstep(.0,.4,vFace)*smoothstep(.5,.38,d)); }'
-  }));
-  globe.add(dots);
+    side: THREE.DoubleSide,
+    vertexShader: 'varying float vFace; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vec3 n = normalize(normalMatrix*position); vFace = dot(n,normalize(-mv.xyz)); gl_Position = projectionMatrix*mv; }',
+    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying float vFace; void main(){ gl_FragColor = vec4(uColor, uAlpha*smoothstep(.0,.4,vFace)); }'
+  });
 
   // Latitude and longitude lines
-  const gridMaterial = new THREE.LineBasicMaterial({ transparent: true });
-  const gridPoints = (fn) => Array.from({ length: 129 }, (_, i) => fn(i / 128));
-  for (let lat = -60; lat <= 60; lat += 30) {
-    globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(gridPoints((t) => toVec(lat, t * 360 - 180, 0.996))), gridMaterial));
-  }
-  for (let lon = -180; lon < 180; lon += 30) {
-    globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(gridPoints((t) => toVec(t * 170 - 85, lon, 0.996))), gridMaterial));
-  }
+  const gridMaterial = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  part('Graticule').material = gridMaterial;
 
   // Glow around the edge
   const glowUniforms = { uColor: { value: new THREE.Color() }, uStrength: { value: 0.5 } };
@@ -143,7 +149,8 @@ export function startGlobe() {
   ));
 
   // Route: a faint dashed guide, plus a bright trail that draws as the bird flies
-  const vectors = stops.map((stop) => toVec(stop.lat, stop.lon));
+  const pinObjects = stops.map((_, i) => part(`Pin_${i}`));
+  const vectors = pinObjects.map((pin) => pin.position.clone().normalize());
   const guideMaterial = new THREE.LineDashedMaterial({ dashSize: 0.025, gapSize: 0.02, transparent: true });
   const trailMaterial = new THREE.MeshBasicMaterial({ transparent: true });
   const legs = vectors.slice(1).map((end, i) => {
@@ -162,36 +169,21 @@ export function startGlobe() {
   });
 
   // Pins that light up once the bird has arrived
-  const pins = stops.map((stop, i) => {
-    const pin = new THREE.Group();
-    pin.position.copy(vectors[i]).multiplyScalar(1.003);
-    pin.lookAt(vectors[i].clone().multiplyScalar(2));
-    const core = new THREE.Mesh(new THREE.CircleGeometry(0.02, 24), new THREE.MeshBasicMaterial({ transparent: true }));
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.032, 0.04, 40), new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide }));
-    pin.add(core, ring);
-    globe.add(pin);
+  const pins = stops.map((_, i) => {
+    const core = part(`PinCore_${i}`);
+    const ring = part(`PinRing_${i}`);
+    core.material = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide });
+    ring.material = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide });
     return { core, ring };
   });
 
-  // The liver bird flies above the surface. The SVG is inlined so the texture loads from file:// too.
-  const birdMaterial = new THREE.SpriteMaterial({ transparent: true, opacity: 0, depthWrite: false });
-  const bird = new THREE.Sprite(birdMaterial);
-  bird.center.set(0.5, -0.1);
-  bird.scale.set(0.22, 0.23, 1);
-  bird.visible = false;
-  globe.add(bird);
-  const birdImage = new Image();
-  birdImage.onload = () => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 220;
-    canvas.height = 230;
-    canvas.getContext('2d').drawImage(birdImage, 0, 0, 220, 230);
-    birdMaterial.map = new THREE.CanvasTexture(canvas);
-    birdMaterial.map.colorSpace = THREE.SRGBColorSpace;
-    birdMaterial.needsUpdate = true;
-    bird.visible = true;
-  };
-  birdImage.src = birdSvg;
+  // The liver bird, in her Liverpool jersey, comes straight from the Blender file
+  const bird = part('LiverBird');
+  const leftWing = part('WingLeft');
+  const rightWing = part('WingRight');
+  const BIRD_SCALE = 0.16;
+  bird.traverse((object) => { object.frustumCulled = false; });
+  bird.scale.setScalar(BIRD_SCALE);
 
   // Timeline: rest at the first stop, fly each leg (longer legs take longer), rest at each stop
   const START_HOLD = 1;
@@ -250,7 +242,6 @@ export function startGlobe() {
     camera.fov = 2 * Math.atan(Math.max(1, 1 / aspect) / (0.86 * Math.sqrt(distance * distance - 1))) / DEG;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
-    dotUniforms.uSize.value = Math.max(2.4, Math.min(width, height) / 190) * renderer.getPixelRatio();
   };
   new ResizeObserver(resize).observe(frame);
   resize();
@@ -326,6 +317,56 @@ export function startGlobe() {
     return { position: vectors[at].clone().multiplyScalar(1.004), flying: false, at };
   };
 
+  // Direction of travel in globe space: along the arc while flying, toward the next stop while resting
+  const headingAt = (state) => {
+    if (state.flying) {
+      const { start, end, angle, lift } = legs[state.leg];
+      const ahead = arcPoint(start, end, angle, Math.min(1, state.progress + 0.03), lift);
+      return ahead.sub(arcPoint(start, end, angle, Math.max(0, state.progress - 0.03), lift));
+    }
+    return state.at < stops.length - 1 ? vectors[state.at + 1].clone() : new THREE.Vector3();
+  };
+
+  // The bird stands on the surface leaning toward the viewer, and turns toward where she is heading
+  const LEAN = 62 * DEG;
+  const screenUp = new THREE.Vector3(0, 1, 0);
+  const birdBasis = new THREE.Matrix4();
+  const birdWorld = new THREE.Quaternion();
+  const placeBird = (state, now, appear, animate) => {
+    const quaternion = globe.quaternion;
+    const normal = state.position.clone().normalize();
+    const heading = headingAt(state);
+    heading.addScaledVector(normal, -heading.dot(normal));
+
+    const normalWorld = normal.clone().applyQuaternion(quaternion);
+    const toCamera = camera.position.clone().sub(state.position.clone().applyQuaternion(quaternion)).normalize();
+    const lean = screenUp.clone().addScaledVector(normalWorld, -screenUp.dot(normalWorld));
+    const up = normalWorld.clone();
+    if (lean.lengthSq() > 1e-4) up.multiplyScalar(Math.cos(LEAN)).addScaledVector(lean.normalize(), Math.sin(LEAN)).normalize();
+
+    const forward = toCamera.clone().addScaledVector(up, -toCamera.dot(up)).normalize();
+    if (heading.lengthSq() > 1e-8) {
+      const turn = heading.applyQuaternion(quaternion).normalize();
+      turn.addScaledVector(up, -turn.dot(up));
+      forward.addScaledVector(turn, 0.85);
+    }
+    forward.addScaledVector(up, -forward.dot(up));
+    if (forward.lengthSq() < 1e-6) forward.set(0, 0, 1);
+    forward.normalize();
+
+    birdBasis.makeBasis(new THREE.Vector3().crossVectors(up, forward), up, forward);
+    birdWorld.setFromRotationMatrix(birdBasis);
+    bird.quaternion.copy(quaternion).invert().multiply(birdWorld);
+
+    const hop = animate && state.flying ? Math.abs(Math.sin(now / 105)) * 0.012 : 0;
+    bird.position.copy(state.position).addScaledVector(normal, hop);
+    bird.scale.setScalar(Math.max(0.001, BIRD_SCALE * appear));
+
+    const flap = !animate ? 0 : state.flying ? Math.sin(now / 55) * 0.55 : Math.sin(now / 520) * 0.05;
+    leftWing.rotation.z = flap;
+    rightWing.rotation.z = -flap;
+  };
+
   const pointer = new THREE.Vector3();
   const render = (now) => {
     const delta = Math.min((now - lastTime) / 1000, 0.05);
@@ -347,7 +388,7 @@ export function startGlobe() {
     });
     const fade = staticView ? 1 : 1 - smooth(total - 0.6, total, shownTime);
     trailMaterial.opacity = fade;
-    birdMaterial.opacity = staticView ? 1 : fade * smooth(0, 0.4, clock);
+    const appear = staticView ? 1 : fade * smooth(0, 0.4, clock);
     const reached = staticView ? stops.length : 1 + timing.filter((item) => shownTime >= item.to).length;
     pins.forEach((pin, i) => {
       const on = staticView ? true : i < reached && fade > 0.3;
@@ -359,11 +400,6 @@ export function startGlobe() {
       pin.ring.scale.setScalar(current ? 1 + pulse * 1.6 : 1);
       pin.ring.material.opacity = current ? 0.9 * (1 - pulse) : on ? 0.5 : 0.35;
     });
-
-    // Bird
-    bird.position.copy(state.position);
-    const bob = state.flying ? Math.sin(now / 90) * 0.012 : Math.sin(now / 420) * 0.006;
-    bird.scale.set(0.22, 0.23 + bob, 1);
 
     // Globe follows the bird, or the stop being peeked at, unless the visitor is steering
     const steering = dragging || now < idleUntil;
@@ -377,6 +413,9 @@ export function startGlobe() {
       globe.quaternion.copy(orientation);
     }
 
+    // Bird, placed after the globe has turned so she faces the viewer this frame
+    placeBird(state, now, appear, playing && !staticView);
+
     // Labels follow their pins and hide on the far side
     pills.forEach((pill, i) => {
       pointer.copy(vectors[i]).applyQuaternion(globe.quaternion);
@@ -384,7 +423,9 @@ export function startGlobe() {
       const screen = pointer.clone().project(camera);
       const x = (screen.x * 0.5 + 0.5) * frame.clientWidth;
       const y = (-screen.y * 0.5 + 0.5) * frame.clientHeight;
-      pill.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ${labelOffsets[i]}`;
+      const resting = !staticView && !state.flying && state.at === i;
+      const offset = resting || (staticView && hovered === i) ? 'translate(-50%, 22px)' : labelOffsets[i];
+      pill.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ${offset}`;
       pill.style.opacity = facingCamera.toFixed(2);
       pill.style.pointerEvents = facingCamera > 0.6 ? 'auto' : 'none';
       pill.classList.toggle('is-current', !staticView && !state.flying && state.at === i);
@@ -407,5 +448,6 @@ export function startGlobe() {
     if (visible && !document.hidden) run(); else halt();
   }).observe(frame);
   document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else if (visible) run(); });
+  frame.dataset.ready = 'true';
   run();
 }

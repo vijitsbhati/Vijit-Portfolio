@@ -5,7 +5,7 @@
   "main": "index.html",
   "scripts": {
     "test": "echo \"No tests specified\"",
-    "build:journey-3d": "esbuild journey-3d/entries/*.js --bundle --minify --format=iife --loader:.glb=dataurl --loader:.svg=dataurl --outdir=journey-3d/bundles"
+    "build:journey-3d": "esbuild journey-3d/entries/*.js --bundle --minify --format=iife --loader:.glb=dataurl --outdir=journey-3d/bundles"
   },
   "repository": {
     "type": "git",
